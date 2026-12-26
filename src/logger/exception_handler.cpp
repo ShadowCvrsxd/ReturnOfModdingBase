@@ -7,7 +7,12 @@
 #include "stack_trace.hpp"
 
 #include <csignal>
+#if defined(__has_include)
+#if __has_include(<DbgHelp.h>)
 #include <DbgHelp.h>
+#define HAS_DBGHELP 1
+#endif
+#endif
 #include <set>
 
 namespace big
@@ -20,7 +25,9 @@ namespace big
 		return std::hash<std::string_view>()({data, size});
 	}
 
-	static HMODULE DbgHelp_module = nullptr;
+	#if defined(HAS_DBGHELP)
+static HMODULE DbgHelp_module = nullptr;
+#endif
 
 	static void abort_signal_handler(int signal)
 	{
@@ -34,6 +41,7 @@ namespace big
 
 	exception_handler::exception_handler(bool forbid_any_future_set_unhandled_exception_filter, void* custom_top_level_exception_filter)
 	{
+	#if defined(HAS_DBGHELP)
 		if (!DbgHelp_module)
 		{
 			DbgHelp_module = ::LoadLibraryW(L"DBGHELP.DLL");
@@ -42,6 +50,7 @@ namespace big
 				LOG(ERROR) << "Failed loading DbgHelp";
 			}
 		}
+	#endif
 
 		m_previous_handler        = signal(SIGABRT, abort_signal_handler);
 		m_previous_abort_behavior = _set_abort_behavior(0, _WRITE_ABORT_MSG);
@@ -71,6 +80,7 @@ namespace big
 		Logger::FlushQueue();
 	}
 
+#if defined(HAS_DBGHELP)
 	typedef BOOL(WINAPI* MINIDUMPWRITEDUMP)(HANDLE hProcess, DWORD dwPid, HANDLE hFile, MINIDUMP_TYPE DumpType, const PMINIDUMP_EXCEPTION_INFORMATION ExceptionParam, const PMINIDUMP_USER_STREAM_INFORMATION UserStreamParam, const PMINIDUMP_CALLBACK_INFORMATION CallbackParam);
 
 	static void print_last_error(const char* main_error_text)
@@ -130,6 +140,7 @@ namespace big
 
 		return is_success;
 	}
+#endif
 
 	LONG WINAPI big_exception_handler(EXCEPTION_POINTERS* exception_info)
 	{
