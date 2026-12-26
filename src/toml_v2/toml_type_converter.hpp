@@ -14,18 +14,19 @@ namespace toml_v2
 		template<class T, class F>
 		static inline std::pair<const std::type_index, std::function<std::string(const std::any&)>> to_any_visitor_ser(const F& f)
 		{
-			return {std::type_index(typeid(T)),
-			        [g = f](const std::any& a)
-			        {
-				        if constexpr (std::is_void_v<T>)
-				        {
-					        return g();
-				        }
-				        else
-				        {
-					        return g(std::any_cast<const T&>(a));
-				        }
-			        }};
+			return std::pair<const std::type_index, std::function<std::string(const std::any&)>>(
+			    std::type_index(typeid(T)),
+			    [g = f](const std::any& a)
+			    {
+				    if constexpr (std::is_void_v<T>)
+				    {
+					    return g();
+				    }
+				    else
+				    {
+					    return g(std::any_cast<const T&>(a));
+				    }
+			    });
 		}
 
 		static inline ankerl::unordered_dense::map<std::type_index, std::function<std::string(const std::any&)>> any_visitor_ser{
@@ -131,18 +132,19 @@ namespace toml_v2
 		template<class T, class F>
 		static inline std::pair<const std::type_index, std::function<std::any(const std::string&)>> to_any_visitor_deser(const F& f)
 		{
-			return {std::type_index(typeid(T)),
-			        [g = f](const std::string& a)
-			        {
-				        if constexpr (std::is_void_v<T>)
-				        {
-					        return g();
-				        }
-				        else
-				        {
-					        return g(a);
-				        }
-			        }};
+			return std::pair<const std::type_index, std::function<std::any(const std::string&)>>(
+			    std::type_index(typeid(T)),
+			    [g = f](const std::string& a)
+			    {
+				    if constexpr (std::is_void_v<T>)
+				    {
+					    return g();
+				    }
+				    else
+				    {
+					    return g(a);
+				    }
+			    });
 		}
 
 		static inline ankerl::unordered_dense::map<std::type_index, std::function<std::any(const std::string&)>> any_visitor_deser{
