@@ -1,12 +1,22 @@
 #include "stack_trace.hpp"
 
-#include "memory/module.hpp"
+#if defined(__has_include)
+#if __has_include(<DbgHelp.h>)
+#include <DbgHelp.h>
+#define STACK_TRACE_HAS_DBGHELP 1
+#endif
+#endif
 
 #include <DbgHelp.h>
 #include <logger/logger.hpp>
 #include <map>
 #include <mutex>
+#if defined(__has_include)
+#if __has_include(<winternl.h>)
 #include <winternl.h>
+#define STACK_TRACE_HAS_WINTERNL 1
+#endif
+#endif
 
 namespace big
 {
@@ -81,6 +91,7 @@ namespace big
 	// I'd prefer to make some sort of global instance that cache all modules once instead of doing this every time
 	void stack_trace::dump_module_info()
 	{
+#if defined(STACK_TRACE_HAS_WINTERNL)
 		// modules cached already
 		if (m_modules.size())
 		{
@@ -121,6 +132,7 @@ namespace big
 				m_modules.emplace_back(std::move(mod_info));
 			}
 		}
+	#endif
 	}
 
 	void stack_trace::dump_registers()
@@ -162,6 +174,7 @@ namespace big
 
 	void stack_trace::dump_stacktrace()
 	{
+#if defined(STACK_TRACE_HAS_DBGHELP)
 		m_dump << "Dumping stacktrace:";
 		grab_stacktrace();
 
@@ -266,6 +279,7 @@ namespace big
 				}
 			}
 		}
+#endif
 	}
 
 	// Raised by SetThreadName to notify the debugger thread names
@@ -313,6 +327,7 @@ namespace big
 	void stack_trace::grab_stacktrace()
 	{
 		CONTEXT context = *m_exception_info->ContextRecord;
+#if defined(STACK_TRACE_HAS_DBGHELP)
 
 		STACKFRAME64 frame{};
 		frame.AddrPC.Mode    = AddrModeFlat;
@@ -335,6 +350,7 @@ namespace big
 		{
 			m_frame_pointers.push_back(frame.AddrPC.Offset);
 		}
+#endif
 	}
 
 	const stack_trace::module_info* stack_trace::get_module_by_address(uintptr_t addr) const

@@ -172,7 +172,9 @@ static HMODULE DbgHelp_module = nullptr;
 
 			if (exception_handler::g_write_mini_dump)
 			{
+#if defined(HAS_DBGHELP)
 				write_mini_dump(exception_info);
+#endif
 			}
 		}
 
