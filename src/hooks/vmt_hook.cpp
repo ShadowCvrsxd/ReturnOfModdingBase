@@ -1,5 +1,7 @@
 #include "vmt_hook.hpp"
 
+#include <algorithm>
+
 
 
 namespace big
