@@ -40,7 +40,7 @@ add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
 
 # Workaround: missing includes in source files (compiler-only, not linker)
 if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-    add_compile_options(-I/usr/x86_64-w64-mingw32/include -fpermissive)
+    add_compile_options(-I/usr/x86_64-w64-mingw32/include -fpermissive -O1)
 endif()
 
 #add_executable(ReturnOfModdingBase WIN32 "${SRC_MAIN}")
