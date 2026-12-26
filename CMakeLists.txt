@@ -34,9 +34,14 @@ file(GLOB_RECURSE SRC_MAIN
     "${SRC_DIR}/**.asm"
 )
 
-add_compile_options(/bigobj)
+add_compile_options("$<$<C_COMPILER_ID:MSVC>:/bigobj>")
 add_compile_options("$<$<C_COMPILER_ID:MSVC>:/utf-8>")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
+
+# Workaround: missing includes in source files (compiler-only, not linker)
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    add_compile_options(-include cstring -include cstdio -include algorithm -include cstdint -include iterator)
+endif()
 
 #add_executable(ReturnOfModdingBase WIN32 "${SRC_MAIN}")
 add_library(ReturnOfModdingBase STATIC "${SRC_MAIN}")
@@ -69,8 +74,10 @@ else()
 endif()
 target_link_libraries(ReturnOfModdingBase PUBLIC unordered_dense::unordered_dense pugixml AsyncLogger dbghelp imgui sol2 tomlplusplus::tomlplusplus magic_enum PolyHook_2)
 
-# Warnings as errors
-set_property(TARGET ReturnOfModdingBase PROPERTY COMPILE_WARNING_AS_ERROR ON)
+# Warnings as errors (disabled for MinGW cross-compile)
+if (NOT CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    set_property(TARGET ReturnOfModdingBase PROPERTY COMPILE_WARNING_AS_ERROR ON)
+endif()
 
 add_compile_definitions(ReturnOfModdingBase
     "_CRT_SECURE_NO_WARNINGS"
