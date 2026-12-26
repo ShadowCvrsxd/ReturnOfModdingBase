@@ -149,6 +149,7 @@ namespace toml_v2
 			{
 				set_value_base(new_value);
 			}
+		};
 
 		template<>
 		class config_entry<const char*> : public config_entry_base
@@ -161,12 +162,12 @@ namespace toml_v2
 
 			std::string get_value()
 			{
-				return get_value_base.template<std::string>();
+				return get_value_base<std::string>();
 			}
 
 			void set_value(std::string_view new_value)
 			{
-				set_value_base.template<std::string>(std::string(new_value));
+				set_value_base<std::string>(std::string(new_value));
 			}
 		};
 

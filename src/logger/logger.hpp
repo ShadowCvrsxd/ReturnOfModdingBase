@@ -1,5 +1,6 @@
 #pragma once
 #include "file_manager/file_manager.hpp"
+#include "file_manager/file.hpp"
 
 #include <fstream>
 #include <toml_v2/config_file.hpp>
