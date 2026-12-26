@@ -153,7 +153,7 @@ namespace toml_v2
 	}
 
 	template<>
-	class toml_v2::config_file::config_entry<const char*> : public toml_v2::config_file::config_entry_base
+	class config_entry<const char*> : public config_entry_base
 	{
 	public:
 		config_entry(config_file* configFile, config_definition definition, const char* default_value, config_description description) :
