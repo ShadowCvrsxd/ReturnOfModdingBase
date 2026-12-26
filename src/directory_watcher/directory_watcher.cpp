@@ -3,7 +3,7 @@
 #include <filesystem>
 #include <stdexcept>
 #include <vector>
-#include <Windows.h>
+#include <windows.h>
 
 // clang-format off
 #include <AsyncLogger/Logger.hpp>
