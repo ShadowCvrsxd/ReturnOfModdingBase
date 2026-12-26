@@ -3,7 +3,7 @@
 
 #include <fstream>
 #include <toml_v2/config_file.hpp>
-#include <Windows.h>
+#include <windows.h>
 
 // clang-format off
 #include <AsyncLogger/Logger.hpp>
