@@ -1,5 +1,6 @@
 #pragma once
 
+#include <algorithm>
 #include <locale>
 #include <sstream>
 #include <string>
