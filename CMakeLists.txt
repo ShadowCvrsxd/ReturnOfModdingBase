@@ -74,6 +74,12 @@ else()
 endif()
 target_link_libraries(ReturnOfModdingBase PUBLIC unordered_dense::unordered_dense pugixml AsyncLogger dbghelp imgui sol2 tomlplusplus::tomlplusplus magic_enum PolyHook_2)
 
+# Windows headers for MinGW cross-compile (asi_loader, directory_watcher include Windows.h)
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    target_compile_options(ReturnOfModdingBase PRIVATE -fpermissive)
+    target_include_directories(ReturnOfModdingBase PRIVATE /usr/x86_64-w64-mingw32/include)
+endif()
+
 # Warnings as errors (disabled for MinGW cross-compile)
 if (NOT CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
     set_property(TARGET ReturnOfModdingBase PROPERTY COMPILE_WARNING_AS_ERROR ON)
