@@ -152,7 +152,9 @@ namespace lua::toml_lua_v2
 		// Create a new setting. The setting is saved to drive and loaded automatically.
 		// Each section and key pair can be used to add only one setting,
 		// trying to add a second setting will throw an exception.
-		config_file_ut.set_function("bind", sol::overload(bind_entry_bool, bind_entry_double, bind_entry_string));
+		config_file_ut.set_function("bind_bool", bind_entry_bool);
+		config_file_ut.set_function("bind_double", bind_entry_double);
+		config_file_ut.set_function("bind_string", bind_entry_string);
 
 		// Lua API: Function
 		// Class: config.config_file
@@ -189,7 +191,9 @@ namespace lua::toml_lua_v2
 		// Class: config.config_entry
 		// Name: set
 		// Param: boolean|number|string: New value of this setting.
-		config_entry_ut.set_function("set", sol::overload(set_value_bool, set_value_double, set_value_string));
+		config_entry_ut.set_function("set_bool", set_value_bool);
+		config_entry_ut.set_function("set_double", set_value_double);
+		config_entry_ut.set_function("set_string", set_value_string);
 
 		// Lua API: Field
 		// Class: config.config_entry
