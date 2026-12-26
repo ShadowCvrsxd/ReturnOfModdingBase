@@ -150,26 +150,27 @@ namespace toml_v2
 				set_value_base(new_value);
 			}
 		};
+	}
 
-		template<>
-		class config_entry<const char*> : public config_entry_base
+	template<>
+	class toml_v2::config_file::config_entry<const char*> : public toml_v2::config_file::config_entry_base
+	{
+	public:
+		config_entry(config_file* configFile, config_definition definition, const char* default_value, config_description description) :
+		    config_entry_base(configFile, definition, std::any(std::string(default_value)), description)
 		{
-		public:
-			config_entry(config_file* configFile, config_definition definition, const char* default_value, config_description description) :
-			    config_entry_base(configFile, definition, std::any(std::string(default_value)), description)
-			{
-			}
+		}
 
-			std::string get_value()
-			{
-				return get_value_base<std::string>();
-			}
+		std::string get_value()
+		{
+			return get_value_base<std::string>();
+		}
 
-			void set_value(std::string_view new_value)
-			{
-				set_value_base<std::string>(std::string(new_value));
-			}
-		};
+		void set_value(std::string_view new_value)
+		{
+			set_value_base<std::string>(std::string(new_value));
+		}
+	};
 
 	public:
 		std::string m_owner_guid;
