@@ -1,5 +1,7 @@
 #include "vtable_hook.hpp"
 
+#include <cstring>
+
 namespace big
 {
 	vtable_hook::vtable_hook(void** vft, std::size_t num_funcs) :
