@@ -20,7 +20,11 @@ set(CMAKE_CXX_STANDARD 20)
 # FetchContent dep is configured, so std::condition_variable / __gthread_cond_t
 # are available to AsyncLogger too. Use CMAKE_CXX_FLAGS (not add_definitions)
 # so it propagates to all targets including FetchContent deps.
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -D_WIN32_WINNT=0x0600")
+# mingw-w64 win32 threads: define _WIN32_WINNT >= Vista (0x0600) BEFORE any
+# FetchContent dep is configured, so std::condition_variable / __gthread_cond_t
+# are available to AsyncLogger too. Use add_compile_definitions (not
+# CMAKE_CXX_FLAGS) so it propagates to all targets including FetchContent deps.
+add_compile_definitions(_WIN32_WINNT=0x0600)
 
 include(cmake_scripts/async-logger.cmake)
 include(cmake_scripts/cpp-semver.cmake)
