@@ -33,6 +33,14 @@ include(cmake_scripts/pugixml.cmake)
 include(cmake_scripts/toml.cmake)
 
 message(STATUS "ReturnOfModdingBase")
+file(GLOB_RECURSE SRC_MAIN
+    "${SRC_DIR}/**.hpp"
+    "${SRC_DIR}/**.h"
+    "${SRC_DIR}/**.cpp"
+    "${SRC_DIR}/**.cc"
+    "${SRC_DIR}/**.cxx"
+    "${SRC_DIR}/**.asm"
+)
 
 #add_executable(ReturnOfModdingBase WIN32 "${SRC_MAIN}")
 add_library(ReturnOfModdingBase STATIC "${SRC_MAIN}")
