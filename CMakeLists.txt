@@ -4,7 +4,7 @@ set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
-project(ReturnOfModdingBase CXX C ASM_MASM)
+project(ReturnOfModdingBase CXX C)
 
 set(SRC_DIR "${PROJECT_SOURCE_DIR}/src")
 
