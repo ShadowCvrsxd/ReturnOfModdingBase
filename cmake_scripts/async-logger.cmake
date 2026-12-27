@@ -14,7 +14,7 @@ FetchContent_MakeAvailable(AsyncLogger)
 # fetched source.
 execute_process(
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/cmake_scripts/patch_async_logger.py
-            "${AsyncLogger_SOURCE_DIR}/include/AsyncLogger/concurrency/shared_queue.hpp"
+            "${AsyncLogger_SOURCE_DIR}/src/concurrency/shared_queue.hpp"
     RESULT_VARIABLE _AL_PATCH_RESULT
     OUTPUT_VARIABLE _AL_PATCH_OUTPUT
     ERROR_VARIABLE _AL_PATCH_ERROR)
