@@ -49,7 +49,11 @@ if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
 endif()
 
 if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
-    add_compile_options(-I/usr/x86_64-w64-mingw32/include -fpermissive -O0 -g0 -fno-use-cxa-atexit -fno-threadsafe-statics -pthread)
+    # mingw-w64 win32 threads: define _WIN32_WINNT >= Vista (0x0600) so that
+    # __gthread_cond_t / std::condition_variable are available. Without this,
+    # std::mutex, std::shared_mutex, std::condition_variable all fail with
+    # "unknown type name '__gthread_cond_t'".
+    add_compile_options(-D_WIN32_WINNT=0x0600 -I/usr/x86_64-w64-mingw32/include -fpermissive -O0 -g0 -fno-use-cxa-atexit -fno-threadsafe-statics -pthread)
 endif()
 
 #add_executable(ReturnOfModdingBase WIN32 "${SRC_MAIN}")
