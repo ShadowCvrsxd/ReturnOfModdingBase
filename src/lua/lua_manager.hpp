@@ -282,12 +282,12 @@ namespace big
 					// The mod loader is not a lua module,
 					// but might be put as a dependency in the mod manifest,
 					// don't mark the mod as unloadable because of that.
-					if (dependency.contains(mod_loader_name))
+					if (dependency.find(mod_loader_name) != dependency.end())
 					{
 						continue;
 					}
 
-					if (missing_modules.contains(dependency))
+					if (missing_modules.find(dependency) != missing_modules.end())
 					{
 						LOG(WARNING) << "Can't load " << guid << " because it's missing " << dependency;
 						not_missing_dependency = false;
@@ -302,7 +302,7 @@ namespace big
 					if (load_result == load_module_result::FILE_MISSING)
 					{
 						// Don't log the fact that the mod loader failed to load, it's normal (see comment above)
-						if (!guid.contains(mod_loader_name))
+						if (guid.find(mod_loader_name) != std::string::npos)
 						{
 							LOG(WARNING) << guid << " (file path: "
 							             << reinterpret_cast<const char*>(module_info.m_path.u8string().c_str()) << " does not exist in the filesystem. Not loading it.";
