@@ -15,6 +15,12 @@ add_compile_definitions(ImTextureID=ImU64)
 message("\nFetching modules")
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(CMAKE_CXX_STANDARD 20)
+
+# mingw-w64 win32 threads: define _WIN32_WINNT >= Vista (0x0600) BEFORE any
+# FetchContent dep is configured, so std::condition_variable / __gthread_cond_t
+# are available to AsyncLogger too.
+add_definitions(-D_WIN32_WINNT=0x0600)
+
 include(cmake_scripts/async-logger.cmake)
 include(cmake_scripts/cpp-semver.cmake)
 include(cmake_scripts/hashmap.cmake)
@@ -27,34 +33,6 @@ include(cmake_scripts/pugixml.cmake)
 include(cmake_scripts/toml.cmake)
 
 message(STATUS "ReturnOfModdingBase")
-file(GLOB_RECURSE SRC_MAIN
-    "${SRC_DIR}/**.hpp"
-    "${SRC_DIR}/**.h"
-    "${SRC_DIR}/**.cpp"
-    "${SRC_DIR}/**.cc"
-    "${SRC_DIR}/**.cxx"
-    "${SRC_DIR}/**.asm"
-)
-
-set(CMAKE_CXX_STANDARD 20)
-
-add_compile_options("$<$<C_COMPILER_ID:MSVC>:/bigobj>")
-add_compile_options("$<$<C_COMPILER_ID:MSVC>:/utf-8>")
-add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
-
-# Workaround: missing includes in source files (compiler-only, not linker)
-if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-    # GCC-only tree-optimization flags (not supported by Clang)
-    add_compile_options(-fno-tree-vrp -fno-tree-ccp -fno-tree-dominator-opts -fno-keep-inline-dllexport)
-endif()
-
-if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
-    # mingw-w64 win32 threads: define _WIN32_WINNT >= Vista (0x0600) so that
-    # __gthread_cond_t / std::condition_variable are available. Without this,
-    # std::mutex, std::shared_mutex, std::condition_variable all fail with
-    # "unknown type name '__gthread_cond_t'".
-    add_compile_options(-D_WIN32_WINNT=0x0600 -I/usr/x86_64-w64-mingw32/include -fpermissive -O0 -g0 -fno-use-cxa-atexit -fno-threadsafe-statics -pthread)
-endif()
 
 #add_executable(ReturnOfModdingBase WIN32 "${SRC_MAIN}")
 add_library(ReturnOfModdingBase STATIC "${SRC_MAIN}")
