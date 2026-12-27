@@ -13,7 +13,7 @@ namespace memory
 	class byte_patch
 	{
 	public:
-		virtual ~byte_patch();
+		virtual ~byte_patch() { restore(); }
 
 		void apply() const;
 		void restore() const;
