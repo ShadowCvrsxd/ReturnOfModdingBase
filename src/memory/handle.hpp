@@ -57,7 +57,8 @@ namespace memory
 	template<typename T>
 	inline std::enable_if_t<std::is_pointer_v<T>, T> handle::as() const
 	{
-		return static_cast<T>(ptr);
+		// static_cast<void*→fn_ptr> not allowed in Clang; reinterpret_cast works on all targets
+		return reinterpret_cast<T>(ptr);
 	}
 
 	template<typename T>
