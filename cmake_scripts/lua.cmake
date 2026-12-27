@@ -108,3 +108,14 @@ FetchContent_Declare(
 	GIT_TAG "v3.3.0"
 )
 FetchContent_MakeAvailable(sol2)
+
+# sol2's optional<T&>::emplace calls this->construct(...), which doesn't exist
+# on the optional<T&> specialization (no inheritance from optional_operations_base).
+# clang two-phase lookup rejects it; gcc accepts it transitively. References just
+# rebind m_value instead of placement-constructing.
+set(_SOL_OPT "${sol2_SOURCE_DIR}/include/sol/optional_implementation.hpp")
+file(READ "${_SOL_OPT}" _sol_content)
+if(_sol_content MATCHES "this->construct\\(std::forward<Args>\\.\\.\\.\\)")
+    string(REGEX REPLACE "this->construct\\(std::forward<Args>\\.\\.\\.\\)" "m_value = std::addressof(static_cast<T\\&>(args...)); return *m_value;" _sol_content "${_sol_content}")
+    file(WRITE "${_SOL_OPT}" "${_sol_content}")
+endif()
