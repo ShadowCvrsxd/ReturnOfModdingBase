@@ -53,7 +53,11 @@ static HMODULE DbgHelp_module = nullptr;
 	#endif
 
 		m_previous_handler        = signal(SIGABRT, abort_signal_handler);
+#if defined(_MSC_VER)
 		m_previous_abort_behavior = _set_abort_behavior(0, _WRITE_ABORT_MSG);
+#else
+		m_previous_abort_behavior = 0;
+#endif
 
 		m_old_error_mode = SetErrorMode(0);
 
