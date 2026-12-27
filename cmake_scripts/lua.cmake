@@ -112,10 +112,17 @@ FetchContent_MakeAvailable(sol2)
 # sol2's optional<T&>::emplace calls this->construct(...), which doesn't exist
 # on the optional<T&> specialization (no inheritance from optional_operations_base).
 # clang two-phase lookup rejects it; gcc accepts it transitively. References just
-# rebind m_value instead of placement-constructing.
+# rebind m_value instead of placement-constructing. CMake string(REGEX REPLACE)
+# cannot emit tabs/newlines in replace-expressions, so use a small Python script
+# instead (deterministic, exact single-match replacement).
 set(_SOL_OPT "${sol2_SOURCE_DIR}/include/sol/optional_implementation.hpp")
-file(READ "${_SOL_OPT}" _sol_content)
-if(_sol_content MATCHES "emplace\\(Args&&\\.\\.\\. args\\) noexcept \\{[^}]*this->construct\\(std::forward<Args>\\(args\\)\\.\\.\\.\\);[^}]*\\}")
-    string(REGEX REPLACE "emplace\\(Args&&\\.\\.\\. args\\) noexcept \\{[^}]*this->construct\\(std::forward<Args>\\(args\\)\\.\\.\\.\\);[^}]*\\}" "emplace(Args&&... args) noexcept {\n\t\t\tstatic_assert(std::is_constructible<T, Args&&...>::value, \"T must be constructible with Args\");\n\n\t\t\t*this = nullopt;\n\t\t\tm_value = std::addressof(static_cast<T&>(args...));\n\t\t\treturn *m_value;\n\t\t}" _sol_content "${_sol_content}")
-    file(WRITE "${_SOL_OPT}" "${_sol_content}")
+execute_process(
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/cmake_scripts/patch_sol2.py "${_SOL_OPT}"
+    RESULT_VARIABLE _SOL_PATCH_RESULT
+    OUTPUT_VARIABLE _SOL_PATCH_OUTPUT
+    ERROR_VARIABLE _SOL_PATCH_ERROR)
+if(NOT _SOL_PATCH_RESULT EQUAL 0)
+    message(FATAL_ERROR
+        "sol2 optional<T&>::emplace patch failed (result=${_SOL_PATCH_RESULT}):\n"
+        "${_SOL_PATCH_OUTPUT}\n${_SOL_PATCH_ERROR}")
 endif()

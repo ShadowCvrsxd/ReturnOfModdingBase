@@ -13,6 +13,7 @@ add_compile_definitions(ImTextureID=ImU64)
 
 # Fetch modules
 message("\nFetching modules")
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
 include(cmake_scripts/async-logger.cmake)
 include(cmake_scripts/cpp-semver.cmake)
 include(cmake_scripts/hashmap.cmake)
