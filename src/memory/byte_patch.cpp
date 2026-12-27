@@ -4,11 +4,6 @@ namespace memory
 {
 	std::vector<std::unique_ptr<byte_patch>> byte_patch::m_patches;
 
-	byte_patch::~byte_patch()
-	{
-		restore();
-	}
-
 	void byte_patch::apply() const
 	{
 		DWORD temp;
