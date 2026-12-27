@@ -33,7 +33,8 @@ namespace big
 		template<typename T>
 		T get_original()
 		{
-			return static_cast<T>(m_original);
+			// static_cast<void*→fn_ptr> not allowed in Clang; reinterpret_cast works on all targets
+			return reinterpret_cast<T>(m_original);
 		}
 
 		void** get_original_ptr()

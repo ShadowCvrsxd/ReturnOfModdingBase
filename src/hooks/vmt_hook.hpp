@@ -39,6 +39,7 @@ namespace big
 	template<typename T>
 	inline T vmt_hook::get_original(std::size_t index)
 	{
-		return static_cast<T>(m_original_table[index]);
+		// static_cast<void*→fn_ptr> not allowed in Clang; reinterpret_cast works on all targets
+		return reinterpret_cast<T>(m_original_table[index]);
 	}
 } // namespace big

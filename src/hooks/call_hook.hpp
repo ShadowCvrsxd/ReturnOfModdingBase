@@ -44,6 +44,7 @@ namespace big
 	template<typename T>
 	inline T call_hook::get_original()
 	{
-		return static_cast<T>(m_original_function);
+		// static_cast<void*→fn_ptr> not allowed in Clang; reinterpret_cast works on all targets
+		return reinterpret_cast<T>(m_original_function);
 	}
 } // namespace big
