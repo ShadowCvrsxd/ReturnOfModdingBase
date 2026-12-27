@@ -69,9 +69,9 @@ namespace memory
 	{
 		std::array<signature, sizeof...(Args)> a1 = {args...};
 
-		uint32_t hash_val = FNV_OFFSET_32;
+		uint32_t hash_val = signature_hasher::FNV_OFFSET_32;
 		for (const auto& s : a1)
-			hash_val = fnv1a_32(s.m_ida, hash_val);
+			hash_val = signature_hasher::fnv1a_32(s.m_ida, hash_val);
 
 		memory::batch<a1.size()> batch_obj(a1);
 
