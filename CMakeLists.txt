@@ -42,8 +42,13 @@ add_compile_options("$<$<C_COMPILER_ID:MSVC>:/utf-8>")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
 
 # Workaround: missing includes in source files (compiler-only, not linker)
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    # GCC-only tree-optimization flags (not supported by Clang)
+    add_compile_options(-fno-tree-vrp -fno-tree-ccp -fno-tree-dominator-opts -fno-keep-inline-dllexport)
+endif()
+
 if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
-    add_compile_options(-I/usr/x86_64-w64-mingw32/include -fpermissive -O0 -fno-tree-vrp -fno-tree-ccp -fno-tree-dominator-opts -g0 -fno-use-cxa-atexit -fno-threadsafe-statics -fno-keep-inline-dllexport -pthread)
+    add_compile_options(-I/usr/x86_64-w64-mingw32/include -fpermissive -O0 -g0 -fno-use-cxa-atexit -fno-threadsafe-statics -pthread)
 endif()
 
 #add_executable(ReturnOfModdingBase WIN32 "${SRC_MAIN}")
