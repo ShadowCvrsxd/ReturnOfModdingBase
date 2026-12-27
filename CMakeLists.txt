@@ -81,7 +81,7 @@ if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
 endif()
 
 # Warnings as errors (disabled for MinGW cross-compile)
-if (NOT CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+if (NOT (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang"))
     set_property(TARGET ReturnOfModdingBase PROPERTY COMPILE_WARNING_AS_ERROR ON)
 endif()
 
