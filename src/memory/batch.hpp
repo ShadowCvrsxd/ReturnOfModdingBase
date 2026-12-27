@@ -64,14 +64,18 @@ namespace memory
 		}
 	};
 
-	template<signature... args>
-	static inline constexpr auto make_batch(uint32_t hash = signature_hasher::FNV_OFFSET_32)
+	template<typename... Args>
+	static inline auto make_batch(Args... args)
 	{
-		constexpr std::array<signature, sizeof...(args)> a1 = {args...};
+		std::array<signature, sizeof...(Args)> a1 = {args...};
 
-		constexpr memory::batch<a1.size()> h(a1);
+		uint32_t hash_val = FNV_OFFSET_32;
+		for (const auto& s : a1)
+			hash_val = fnv1a_32(s.m_ida, hash_val);
 
-		return batch_and_hash<a1.size()>{h, signature_hasher::add<args...>()};
+		memory::batch<a1.size()> batch_obj(a1);
+
+		return batch_and_hash<a1.size()>{batch_obj, hash_val};
 	}
 
 	struct batch_runner
