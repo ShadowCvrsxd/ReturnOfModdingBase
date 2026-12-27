@@ -35,13 +35,15 @@ file(GLOB_RECURSE SRC_MAIN
     "${SRC_DIR}/**.asm"
 )
 
+set(CMAKE_CXX_STANDARD 20)
+
 add_compile_options("$<$<C_COMPILER_ID:MSVC>:/bigobj>")
 add_compile_options("$<$<C_COMPILER_ID:MSVC>:/utf-8>")
 add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
 
 # Workaround: missing includes in source files (compiler-only, not linker)
-if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-    add_compile_options(-I/usr/x86_64-w64-mingw32/include -fpermissive -O0 -fno-tree-vrp -fno-tree-ccp -fno-tree-dominator-opts -g0 -fno-use-cxa-atexit -fno-threadsafe-statics -fno-keep-inline-dllexport)
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+    add_compile_options(-I/usr/x86_64-w64-mingw32/include -fpermissive -O0 -fno-tree-vrp -fno-tree-ccp -fno-tree-dominator-opts -g0 -fno-use-cxa-atexit -fno-threadsafe-statics -fno-keep-inline-dllexport -pthread)
 endif()
 
 #add_executable(ReturnOfModdingBase WIN32 "${SRC_MAIN}")
