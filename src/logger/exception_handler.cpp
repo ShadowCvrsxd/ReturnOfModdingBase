@@ -58,7 +58,7 @@ static HMODULE DbgHelp_module = nullptr;
 		m_old_error_mode = SetErrorMode(0);
 
 		// clang-format off
-		m_exception_handler = SetUnhandledExceptionFilter(
+		m_exception_handler = (void*)SetUnhandledExceptionFilter(
 			custom_top_level_exception_filter ?
 			(LPTOP_LEVEL_EXCEPTION_FILTER)custom_top_level_exception_filter :
 			big_exception_handler
@@ -69,7 +69,7 @@ static HMODULE DbgHelp_module = nullptr;
 
 		if (forbid_any_future_set_unhandled_exception_filter)
 		{
-			static detour_hook anti_remover("Anti Exception Handler Remover", SetUnhandledExceptionFilter, hook_SetUnhandledExceptionFilter);
+			static detour_hook anti_remover("Anti Exception Handler Remover", (void*)SetUnhandledExceptionFilter, (void*)hook_SetUnhandledExceptionFilter);
 			anti_remover.enable();
 		}
 	}
