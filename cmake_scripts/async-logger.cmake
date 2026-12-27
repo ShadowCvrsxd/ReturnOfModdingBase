@@ -8,4 +8,20 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(AsyncLogger)
 
+# AsyncLogger shared_queue.hpp uses std::condition_variable, which mingw-w64
+# win32 threads does not support (__gthread_cond_t undefined). Patch it to use
+# a spin-wait + yield loop instead. Apply after FetchContent so we patch the
+# fetched source.
+execute_process(
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/cmake_scripts/patch_async_logger.py
+            "${AsyncLogger_SOURCE_DIR}/include/AsyncLogger/concurrency/shared_queue.hpp"
+    RESULT_VARIABLE _AL_PATCH_RESULT
+    OUTPUT_VARIABLE _AL_PATCH_OUTPUT
+    ERROR_VARIABLE _AL_PATCH_ERROR)
+if(NOT _AL_PATCH_RESULT EQUAL 0)
+    message(FATAL_ERROR
+        "AsyncLogger shared_queue.hpp patch failed (result=${_AL_PATCH_RESULT}):\n"
+        "${_AL_PATCH_OUTPUT}\n${_AL_PATCH_ERROR}")
+endif()
+
 set_property(TARGET AsyncLogger PROPERTY CXX_STANDARD 23)
