@@ -24,4 +24,5 @@ if(NOT _AL_PATCH_RESULT EQUAL 0)
         "${_AL_PATCH_OUTPUT}\n${_AL_PATCH_ERROR}")
 endif()
 
-set_property(TARGET AsyncLogger PROPERTY CXX_STANDARD 23)
+set_property(TARGET AsyncLogger PROPERTY CXX_STANDARD 20)
+target_compile_definitions(AsyncLogger PRIVATE _WIN32_WINNT=0x0600)
