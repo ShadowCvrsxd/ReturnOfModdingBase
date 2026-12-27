@@ -282,7 +282,7 @@ namespace big
 					// The mod loader is not a lua module,
 					// but might be put as a dependency in the mod manifest,
 					// don't mark the mod as unloadable because of that.
-					if (dependency.find(mod_loader_name) != dependency.end())
+					if (dependency.find(mod_loader_name) != std::string::npos)
 					{
 						continue;
 					}
